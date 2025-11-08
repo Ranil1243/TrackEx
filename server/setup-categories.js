@@ -1,6 +1,8 @@
 const model = require('./models/model');
 const con = require('./db/connection');
 
+// Setup script to initialize default categories for the expense tracker
+// Author: Ranil1243
 async function addCategories() {
     try {
         const db = await con;
