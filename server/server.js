@@ -10,6 +10,39 @@ const port = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 
+// Request logging middleware - log all incoming requests
+app.use((req, res, next) => {
+    console.log('\n==================== INCOMING REQUEST ====================');
+    // console.log('Timestamp:', new Date().toISOString());
+    console.log('Method:', req.method);
+    console.log('URL:', req.url);
+    console.log('Original URL:', req.originalUrl);
+    console.log('Base URL:', req.baseUrl);
+    console.log('Path:', req.path);
+    console.log('Protocol:', req.protocol);
+    console.log('IP Address:', req.ip);
+    console.log('User Agent:', req.get('User-Agent'));
+    
+    console.log('\n--- HEADERS ---');
+    console.log(JSON.stringify(req.headers, null, 2));
+    
+    console.log('\n--- QUERY PARAMETERS ---');
+    console.log(JSON.stringify(req.query, null, 2));
+    
+    console.log('\n--- ROUTE PARAMETERS ---');
+    console.log(JSON.stringify(req.params, null, 2));
+    
+    console.log('\n--- REQUEST BODY ---');
+    console.log(JSON.stringify(req.body, null, 2));
+    
+    console.log('\n--- COOKIES ---');
+    console.log(JSON.stringify(req.cookies, null, 2));
+    
+    console.log('========================================================\n');
+    
+    next();
+});
+
 // MongoDB Connection
 const con = require('./db/connection');
 
